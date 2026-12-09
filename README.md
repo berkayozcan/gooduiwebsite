@@ -29,7 +29,7 @@ Herhangi bir statik barındırmada (GitHub Pages, Netlify, Nginx…) kök dizini
 
 ## Notlar
 
-- 3D sahnedeki telsiz, belirli bir ürün değil, temsili bir modeldir.
+- 3D sahnedeki telsiz, Kirisun DP680'in ürün fotoğraflarından ölçeklenerek kodla modellenmiştir (resmî CAD verisi değildir). Karttaki çip yerleşimi ve ekran arayüzü temsilidir.
 - WebGL yoksa ya da kullanıcı "hareketi azalt" tercihini açtıysa hikâye durağan bir sürüme düşer.
 - Kare süresi uzarsa çözünürlük otomatik düşürülür; `?hq` parametresi bunu kapatır.
 - `window.__nevada.step(p)` ile hikâyenin herhangi bir anı (0–1) tek kare olarak çizilebilir.

@@ -30,6 +30,22 @@ function rr(path, x, y, w, h, r) {
   path.lineTo(l, b + r); path.absarc(l + r, b + r, r, Math.PI, Math.PI * 1.5, false);
   return path;
 }
+/* köşeleri yuvarlatılmış kapalı çokgen; nokta: [x, y, yarıçap] */
+function poly(path, pts) {
+  const n = pts.length;
+  for (let i = 0; i < n; i++) {
+    const a = pts[(i + n - 1) % n], b = pts[i], c = pts[(i + 1) % n];
+    const da = Math.hypot(a[0] - b[0], a[1] - b[1]), dc = Math.hypot(c[0] - b[0], c[1] - b[1]);
+    const r = Math.min(b[2] || 0, da / 2, dc / 2);
+    const ax = b[0] + ((a[0] - b[0]) * r) / da, ay = b[1] + ((a[1] - b[1]) * r) / da;
+    const cx = b[0] + ((c[0] - b[0]) * r) / dc, cy = b[1] + ((c[1] - b[1]) * r) / dc;
+    if (i) path.lineTo(ax, ay); else path.moveTo(ax, ay);
+    path.quadraticCurveTo(b[0], b[1], cx, cy);
+  }
+  path.closePath();
+  return path;
+}
+const sym = (right) => [...right, ...right.map(([x, y, r]) => [-x, y, r]).reverse()];
 function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 function tex(c, srgb = true) {
   const t = new T.CanvasTexture(c);
@@ -91,7 +107,7 @@ export function createScene(canvasEl, opts = {}) {
 
   const key = new T.DirectionalLight(0xffffff, 2.6); key.position.set(-3.5, 4.5, 8); scene.add(key);
   const key2 = new T.DirectionalLight(0xdfe8ff, 1.0); key2.position.set(5, 1, 6); scene.add(key2);
-  const rim = new T.DirectionalLight(RED, 3.4); rim.position.set(5.5, 2.5, -6); scene.add(rim);
+  const rim = new T.DirectionalLight(RED, 3.0); rim.position.set(5.5, 2.5, -6); scene.add(rim);
   const fill = new T.DirectionalLight(0x9fbfff, 1.6); fill.position.set(-6, 3, -5); scene.add(fill);
 
   // arka plan ışıması
@@ -113,9 +129,14 @@ export function createScene(canvasEl, opts = {}) {
     metal: new T.MeshStandardMaterial({ color: 0xc3c6cc, roughness: 0.26, metalness: 1 }),
     metalDark: new T.MeshStandardMaterial({ color: 0x4a4d55, roughness: 0.35, metalness: 1 }),
     gold: new T.MeshStandardMaterial({ color: 0xe0ae4f, roughness: 0.3, metalness: 1 }),
-    red: new T.MeshStandardMaterial({ color: RED, roughness: 0.42, metalness: 0.1, emissive: RED, emissiveIntensity: 0.25 }),
     glass: new T.MeshPhysicalMaterial({ color: 0x050506, roughness: 0.06, metalness: 0, clearcoat: 1, transparent: true, opacity: 0.35 }),
     cell: new T.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.45, metalness: 0.6 }),
+    alu: new T.MeshStandardMaterial({ color: 0xc4c7cd, roughness: 0.44, metalness: 1 }),
+    gloss: new T.MeshPhysicalMaterial({ color: 0x08080a, roughness: 0.22, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.12 }),
+    knob: new T.MeshStandardMaterial({ color: 0x0e0e10, roughness: 0.5, metalness: 0.1 }),
+    antenna: new T.MeshStandardMaterial({ color: 0x0c0c0d, roughness: 0.78, metalness: 0 }),
+    orange: new T.MeshStandardMaterial({ color: 0xf2431a, roughness: 0.45, metalness: 0.05, emissive: 0xf2431a, emissiveIntensity: 0.18 }),
+    white: new T.MeshStandardMaterial({ color: 0xe6e7ea, roughness: 0.5 }),
   };
 
   const waves = [];
@@ -131,169 +152,239 @@ export function createScene(canvasEl, opts = {}) {
   }
   const mesh = (g, m, parent, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); parent.add(o); return o; };
 
-  /* ---------- ön gövde (ekran, hoparlör ve tuş açıklıklı) ---------- */
-  const KEY_COLS = [-0.33, 0, 0.33];
-  const KEY_ROWS = [-0.42, -0.62, -0.82, -1.02];
-  const FN_Y = -0.19;
+  /* ---------- Kirisun DP680 gövde ölçüleri ----------
+     Ürün fotoğraflarından ölçeklendi: 1 birim ≈ 41,7 mm; gövde 55 × 107 × 33 mm
+     (düğmelerle birlikte 123 mm). Kesitler sağ yarıdan tanımlanır, sola yansıtılır. */
+  const OUT = sym([[0.54, 1.29, 0.05], [0.66, 1.15, 0.06], [0.66, 0.08, 0.14], [0.57, -0.14, 0.14], [0.57, -1.29, 0.13]]);
+  const FACE = sym([[0.44, 1.215, 0.03], [0.555, 1.1, 0.04], [0.555, 0.06, 0.12], [0.5, -0.13, 0.12], [0.5, -1.215, 0.09]]);
+  const WELL = sym([[0.4, 1.175, 0.03], [0.515, 1.08, 0.04], [0.515, 0.05, 0.12], [0.46, -0.14, 0.12], [0.46, -1.175, 0.07]]);
+  const NAV_X = [-0.345, -0.115, 0.115, 0.345], NAV_Y = -0.555;
+  const KEY_COLS = [-0.307, 0, 0.307];
+  const KEY_ROWS = [-0.69, -0.82, -0.95, -1.08];
+  const SLOTS = [[0.945, 0.84, 0.03], [0.795, 0.98, 0.11], [0.6, 0.98, 0.11]]; // hoparlör panjurları: y, genişlik, yükseklik
+  const GLASS = { y: 0.005, w: 0.92, h: 0.865 };
+  const LCD = { y: -0.025, w: 0.76, h: 0.6 };
+
+  /* ---------- ön panel (hoparlör panjurları, ekran camı, tuş açıklıkları) ---------- */
   {
     const g = part('bezel', [0, 0, 1.6]);
-    const bs = 0.022;
-    const s = new T.Shape(); rr(s, 0, 0, 1.2 - bs * 2, 2.6 - bs * 2, 0.15);
+    const s = new T.Shape(); poly(s, FACE);
     const hole = (x, y, w, h, r) => { const p = new T.Path(); rr(p, x, y, w, h, r); s.holes.push(p); };
-    hole(0, 0.28, 0.88, 0.56, 0.05);                                   // ekran
-    for (let i = 0; i < 8; i++) hole(0, 0.74 + i * 0.047, 0.62 - Math.abs(i - 3.5) * 0.03, 0.02, 0.0099); // hoparlör
-    KEY_COLS.forEach((x) => hole(x, FN_Y, 0.27, 0.12, 0.035));
-    KEY_ROWS.forEach((y) => KEY_COLS.forEach((x) => hole(x, y, 0.27, 0.14, 0.04)));
-    const geo = new T.ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.03, bevelSize: bs, bevelSegments: 4, curveSegments: 10 });
-    mesh(geo, M.shell, g, 0, 0, 0.16);
-    // kırmızı conta çizgisi
-    const gs = new T.Shape(); rr(gs, 0, 0, 1.214, 2.614, 0.165);
-    const gh = new T.Path(); rr(gh, 0, 0, 1.12, 2.52, 0.12); gs.holes.push(gh);
-    mesh(new T.ExtrudeGeometry(gs, { depth: 0.014, bevelEnabled: false, curveSegments: 12 }), M.red, g, 0, 0, 0.118);
-    // ekran camı
-    mesh(new T.PlaneGeometry(0.88, 0.56), M.glass, g, 0, 0.28, 0.255);
-    // marka baskısı
-    const c = canvas(512, 96), x = c.getContext('2d');
-    x.fillStyle = '#b3162a'; x.fillRect(0, 0, 512, 96);
-    x.fillStyle = '#e8e8ea'; x.font = `800 66px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.letterSpacing = '8px'; x.fillText('NEVADA', 256, 51);
-    mesh(new T.PlaneGeometry(0.3, 0.056), new T.MeshStandardMaterial({ map: tex(c), roughness: 0.5 }), g, 0, 0.635, 0.2915);
-    anchor('bezel', g, 0, -1.3, 0.2);
+    SLOTS.forEach(([y, w, h]) => hole(0, y, w, h, Math.min(0.03, h / 2 - 0.0005)));
+    hole(0, GLASS.y, GLASS.w, GLASS.h, 0.05);
+    NAV_X.forEach((x) => hole(x, NAV_Y, 0.2, 0.1, 0.022));
+    KEY_ROWS.forEach((y) => KEY_COLS.forEach((x) => hole(x, y, 0.277, 0.1, 0.022)));
+    const geo = new T.ExtrudeGeometry(s, { depth: 0.124, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.006, bevelOffset: -0.006, bevelSegments: 2, curveSegments: 8 });
+    mesh(geo, M.shell, g, 0, 0, 0.228); // z 0.22 … 0.36
+    // panjurların arkasındaki toz filesi
+    const dc = canvas(256, 128), dx = dc.getContext('2d');
+    dx.fillStyle = '#060607'; dx.fillRect(0, 0, 256, 128);
+    dx.fillStyle = '#34363b';
+    for (let r = 0; r < 16; r++) for (let c = 0; c < 32; c++) { dx.beginPath(); dx.arc(c * 8 + (r % 2 ? 6 : 2), r * 8 + 4, 1.7, 0, 7); dx.fill(); }
+    mesh(new T.PlaneGeometry(1.0, 0.5), new T.MeshStandardMaterial({ map: tex(dc), color: 0x9a9a9a, roughness: 0.7, metalness: 0.2 }), g, 0, 0.775, 0.25);
+    // ekran camı: parlak siyah çerçeve + şeffaf pencere
+    const gs = new T.Shape(); rr(gs, 0, GLASS.y, GLASS.w - 0.008, GLASS.h - 0.008, 0.046);
+    const gw = new T.Path(); rr(gw, 0, LCD.y, LCD.w, LCD.h, 0.012); gs.holes.push(gw);
+    mesh(new T.ExtrudeGeometry(gs, { depth: 0.012, bevelEnabled: false, curveSegments: 8 }), M.gloss, g, 0, 0, 0.343);
+    mesh(new T.PlaneGeometry(LCD.w, LCD.h), M.glass, g, 0, LCD.y, 0.3535).renderOrder = 1;
+    const label = (text, w, h, font, color, skew = 0) => {
+      const c = canvas(Math.round(w * 1400), Math.round(h * 1400)), x = c.getContext('2d');
+      x.setTransform(1, 0, -skew, 1, skew * c.height / 2, 0);
+      x.fillStyle = color; x.font = font; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText(text, c.width / 2, c.height / 2 + 2);
+      const o = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex(c), transparent: true, roughness: 0.45, depthWrite: false })); o.renderOrder = 1; return o;
+    };
+    const model = label('DIGITAL PORTABLE RADIO', 0.4, 0.04, `600 30px ${FONT}`, '#aeb3ba'); model.position.set(-0.17, 0.357, 0.3556); g.add(model);
+    const brand = label('Kirisun', 0.42, 0.11, `800 122px ${FONT}`, '#f1f2f4', 0.24); brand.position.set(0, 1.088, 0.3606); g.add(brand);
+    anchor('bezel', g, 0, -1.215, 0.3);
   }
 
   /* ---------- tuş takımı ---------- */
   {
     const g = part('keypad', [0, 0, 1.08]);
-    mesh(new T.RoundedBoxGeometry(1.04, 1.12, 0.02, 2, 0.01), M.rubber, g, 0, -0.62, 0.1);
-    const legends = ['MENÜ', '●', 'GERİ', '1', '2', '3', '4', '5', '6', '7', '8', '9', '✱', '0', '#'];
-    const c = canvas(3 * 128, 5 * 72), x = c.getContext('2d');
-    x.fillStyle = '#1d1e22'; x.fillRect(0, 0, c.width, c.height);
-    x.textAlign = 'center'; x.textBaseline = 'middle';
-    legends.forEach((l, i) => {
-      const cx = (i % 3) * 128 + 64, cy = Math.floor(i / 3) * 72 + 37;
-      x.fillStyle = l === '●' ? '#e71d33' : '#d7d9de';
-      x.font = i < 3 ? `700 24px ${FONT}` : `600 38px ${FONT}`;
-      x.fillText(l, cx, cy);
+    mesh(new T.RoundedBoxGeometry(0.98, 0.72, 0.02, 2, 0.008), M.rubber, g, 0, -0.82, 0.2);
+    const CW = 360, CH = 120;
+    const c = canvas(CW * 4, CH * 5), x = c.getContext('2d');
+    x.textBaseline = 'middle'; x.lineCap = 'round';
+    const handset = (cx, cy, color, tilt) => {
+      x.save(); x.translate(cx, cy + 8); x.rotate(tilt); x.strokeStyle = color; x.fillStyle = color;
+      x.lineWidth = 15; x.beginPath(); x.arc(0, 62, 78, Math.PI * 1.3, Math.PI * 1.7); x.stroke();
+      [-1, 1].forEach((d) => { x.beginPath(); x.ellipse(d * 47, 6, 17, 13, d * 0.5, 0, 7); x.fill(); });
+      x.restore();
+    };
+    const tri = (cx, cy, d) => { x.fillStyle = '#eceef1'; x.beginPath(); x.moveTo(cx - 30, cy + d * 22); x.lineTo(cx + 30, cy + d * 22); x.lineTo(cx, cy - d * 26); x.closePath(); x.fill(); };
+    handset(CW * 0.5, CH * 0.5, '#2fbf6b', -0.55); tri(CW * 1.5, CH * 0.5, 1); tri(CW * 2.5, CH * 0.5, -1); handset(CW * 3.5, CH * 0.5, '#f0352b', 0);
+    const NUM = [['1', '. ,'], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'], ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'], ['*', ''], ['0', '⎵'], ['#', '']];
+    NUM.forEach(([d, sub], i) => {
+      const cx = (i % 3) * CW + CW / 2, cy = (1 + Math.floor(i / 3)) * CH + CH / 2;
+      x.fillStyle = '#eceef1';
+      if (d === '*') {
+        x.strokeStyle = '#eceef1'; x.lineWidth = 9;
+        for (let k = 0; k < 3; k++) { const a = (k * Math.PI) / 3 + Math.PI / 2; x.beginPath(); x.moveTo(cx - 50 - Math.cos(a) * 26, cy - Math.sin(a) * 26); x.lineTo(cx - 50 + Math.cos(a) * 26, cy + Math.sin(a) * 26); x.stroke(); }
+      } else {
+        x.font = `600 86px ${FONT}`; x.textAlign = 'right'; x.fillText(d, cx - 16, cy + 4);
+      }
+      x.font = `600 34px ${FONT}`; x.textAlign = 'left'; x.fillText(sub, cx + 2, cy + 20);
     });
     const kt = tex(c);
-    const topMat = new T.MeshStandardMaterial({ map: kt, roughness: 0.65 });
-    const all = [...KEY_COLS.map((kx) => [kx, FN_Y, 0.235, 0.085]), ...KEY_ROWS.flatMap((ky) => KEY_COLS.map((kx) => [kx, ky, 0.235, 0.105]))];
-    all.forEach(([kx, ky, kw, kh], i) => {
-      mesh(new T.RoundedBoxGeometry(kw, kh, 0.2, 3, 0.03), M.key, g, kx, ky, 0.205);
-      const pg = new T.PlaneGeometry(kw * 0.86, kh * 0.82);
-      const u0 = (i % 3) / 3, v1 = 1 - Math.floor(i / 3) / 5, du = 1 / 3, dv = 1 / 5;
-      const uv = pg.attributes.uv; // (0,1)(1,1)(0,0)(1,0)
-      uv.setXY(0, u0 + du * 0.12, v1 - dv * 0.14); uv.setXY(1, u0 + du * 0.88, v1 - dv * 0.14);
-      uv.setXY(2, u0 + du * 0.12, v1 - dv * 0.86); uv.setXY(3, u0 + du * 0.88, v1 - dv * 0.86);
-      mesh(pg, topMat, g, kx, ky, 0.3065);
-    });
+    const legendMat = new T.MeshStandardMaterial({ map: kt, transparent: true, roughness: 0.5, depthWrite: false });
+    const key = (kx, ky, kw, col, row, lw) => {
+      mesh(new T.RoundedBoxGeometry(kw, 0.086, 0.15, 2, 0.014), M.rubber, g, kx, ky, 0.275);            // kauçuk gövde
+      mesh(new T.RoundedBoxGeometry(kw, 0.086, 0.03, 3, 0.0145), M.gloss, g, kx, ky, 0.357);          // parlak tuş başlığı
+      const pg = new T.PlaneGeometry(lw, lw / 3);
+      const uv = pg.attributes.uv, u0 = col / 4, u1 = (col + 1) / 4, v1 = 1 - row / 5, v0 = 1 - (row + 1) / 5;
+      uv.setXY(0, u0, v1); uv.setXY(1, u1, v1); uv.setXY(2, u0, v0); uv.setXY(3, u1, v0);
+      mesh(pg, legendMat, g, kx, ky, 0.3728).renderOrder = 1;
+    };
+    NAV_X.forEach((kx, i) => key(kx, NAV_Y, 0.186, i, 0, 0.165));
+    KEY_ROWS.forEach((ky, r) => KEY_COLS.forEach((kx, cI) => key(kx, ky, 0.263, cI, r + 1, 0.24)));
   }
 
   /* ---------- LCD modülü ---------- */
   let screenMat;
   {
     const g = part('lcd', [0, 0, 0.74]);
-    mesh(new T.RoundedBoxGeometry(0.96, 0.64, 0.035, 2, 0.012), M.metalDark, g, 0, 0.28, 0.105);
-    const c = canvas(880, 560), x = c.getContext('2d');
-    const grad = x.createLinearGradient(0, 0, 0, 560); grad.addColorStop(0, '#05080c'); grad.addColorStop(1, '#0a1018');
-    x.fillStyle = grad; x.fillRect(0, 0, 880, 560);
+    mesh(new T.RoundedBoxGeometry(0.86, 0.72, 0.05, 2, 0.012), M.metalDark, g, 0, LCD.y, 0.29);
+    mesh(new T.BoxGeometry(0.3, 0.16, 0.006), new T.MeshStandardMaterial({ color: 0xb5712a, roughness: 0.5, metalness: 0.3 }), g, 0.12, LCD.y - 0.42, 0.27); // esnek kablo
+    const W = 780, H = 620, c = canvas(W, H), x = c.getContext('2d');
+    const grad = x.createLinearGradient(0, 0, 0, H); grad.addColorStop(0, '#0b2f63'); grad.addColorStop(1, '#04112a');
+    x.fillStyle = grad; x.fillRect(0, 0, W, H);
     // durum çubuğu
-    x.fillStyle = '#e9edf2';
-    for (let i = 0; i < 5; i++) x.fillRect(64 + i * 20, 76 - i * 9, 12, 14 + i * 9);
-    x.font = `700 34px ${MONO}`; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillText('DMR', 180, 62);
-    x.strokeStyle = '#e9edf2'; x.lineWidth = 4; x.strokeRect(712, 42, 84, 40); x.fillRect(798, 54, 8, 16);
-    x.fillStyle = '#35d07f'; x.fillRect(719, 49, 58, 26);
-    x.fillStyle = '#e71d33'; x.fillRect(576, 42, 110, 40);
-    x.fillStyle = '#fff'; x.font = `800 22px ${FONT}`; x.textAlign = 'center'; x.fillText('NEVADA', 631, 63);
-    // kanal
-    x.textAlign = 'left'; x.fillStyle = '#7f8a99'; x.font = `600 30px ${MONO}`; x.fillText('KANAL', 46, 176);
-    x.fillStyle = '#ffffff'; x.font = `700 190px ${FONT}`; x.fillText('07', 34, 318);
-    x.fillStyle = '#7f8a99'; x.font = `600 30px ${MONO}`; x.fillText('KONUŞMA GRUBU', 330, 236);
-    x.fillStyle = '#ffffff'; x.font = `700 62px ${FONT}`; x.fillText('Operasyon 1', 328, 308);
-    x.fillStyle = '#35d07f'; x.beginPath(); x.arc(346, 384, 10, 0, 7); x.fill();
-    x.fillStyle = '#c9d2dc'; x.font = `500 30px ${FONT}`; x.fillText('Şifreli · GPS açık', 368, 386);
+    x.fillStyle = '#081a38'; x.fillRect(0, 0, W, 78);
+    x.fillStyle = '#eef3fa';
+    for (let i = 0; i < 5; i++) x.fillRect(28 + i * 17, 54 - i * 8, 11, 8 + i * 8);
+    x.font = `700 32px ${MONO}`; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillText('DMR', 128, 42);
+    x.textAlign = 'center'; x.font = `600 32px ${MONO}`; x.fillText('14:32', W / 2 + 30, 42);
+    x.strokeStyle = '#eef3fa'; x.lineWidth = 4; x.strokeRect(660, 22, 78, 38); x.fillRect(740, 33, 8, 16);
+    x.fillStyle = '#35d07f'; x.fillRect(667, 29, 52, 24);
+    // kanal bilgisi
+    x.textAlign = 'left'; x.fillStyle = '#8fb1e6'; x.font = `600 28px ${MONO}`; x.fillText('BÖLGE 1 · KANAL 07', 34, 138);
+    x.fillStyle = '#ffffff'; x.font = `700 92px ${FONT}`; x.fillText('Operasyon 1', 30, 232);
+    x.fillStyle = '#123a78'; x.fillRect(30, 300, 720, 150);
+    x.fillStyle = '#8fb1e6'; x.font = `600 26px ${MONO}`; x.fillText('KONUŞMA GRUBU', 54, 340);
+    x.fillStyle = '#ffffff'; x.font = `600 46px ${FONT}`; x.fillText('Saha Ekibi', 54, 398);
+    x.fillStyle = '#35d07f'; x.beginPath(); x.arc(470, 396, 10, 0, 7); x.fill();
+    x.fillStyle = '#d5e2f5'; x.font = `500 28px ${FONT}`; x.fillText('Şifreli · TS1', 492, 398);
     // alt tuş etiketleri
-    x.fillStyle = '#131a24'; x.fillRect(0, 468, 880, 92);
-    x.fillStyle = '#e9edf2'; x.font = `600 34px ${FONT}`; x.fillText('Menü', 64, 516);
-    x.textAlign = 'right'; x.fillText('Rehber', 806, 516);
+    x.fillStyle = '#081a38'; x.fillRect(0, 532, W, 88);
+    x.fillStyle = '#eef3fa'; x.font = `600 36px ${FONT}`; x.fillText('Menü', 34, 578);
+    x.textAlign = 'right'; x.fillText('Rehber', W - 34, 578);
     const st = tex(c);
     screenMat = new T.MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: st, emissiveIntensity: 1.25, roughness: 0.4 });
-    mesh(new T.PlaneGeometry(0.88, 0.56), screenMat, g, 0, 0.28, 0.1235);
-    anchor('lcd', g, 0.2, 0.52, 0.13);
+    mesh(new T.PlaneGeometry(0.78, 0.62), screenMat, g, 0, LCD.y, 0.3165);
+    anchor('lcd', g, 0.2, 0.3, 0.32);
   }
 
   /* ---------- hoparlör ---------- */
   {
     const g = part('speaker', [0, 0, 0.74]);
-    const r = new T.Mesh(new T.CylinderGeometry(0.27, 0.27, 0.05, 48), M.metalDark); r.rotation.x = Math.PI / 2; r.position.set(0, 0.9, 0.085); g.add(r);
-    const cone = new T.Mesh(new T.CylinderGeometry(0.235, 0.235, 0.052, 48), M.rubber); cone.rotation.x = Math.PI / 2; cone.position.set(0, 0.9, 0.088); g.add(cone);
-    const cap = new T.Mesh(new T.SphereGeometry(0.1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), M.shell2); cap.rotation.x = Math.PI / 2; cap.scale.set(1, 0.35, 1); cap.position.set(0, 0.9, 0.11); g.add(cap);
-    anchor('speaker', g, 0, 1.17, 0.09);
+    const cyl = (r, h, m, z) => { const o = new T.Mesh(new T.CylinderGeometry(r, r, h, 48), m); o.rotation.x = Math.PI / 2; o.position.set(0, 0.76, z); g.add(o); return o; };
+    cyl(0.3, 0.06, M.metalDark, 0.16);
+    cyl(0.262, 0.062, M.rubber, 0.163);
+    cyl(0.2, 0.064, M.shell2, 0.164);
+    const cap = new T.Mesh(new T.SphereGeometry(0.11, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), M.shell2); cap.rotation.x = Math.PI / 2; cap.scale.set(1, 0.35, 1); cap.position.set(0, 0.76, 0.19); g.add(cap);
+    anchor('speaker', g, 0, 1.06, 0.17);
   }
 
-  /* ---------- şasi (iç hazne) + üst kumandalar + anten ---------- */
+  /* ---------- alüminyum alaşım gövde + üst kumandalar + yan tuşlar + anten ---------- */
   {
     const g = part('chassis', [0, 0, -0.8]);
-    const s = new T.Shape(); rr(s, 0, 0, 1.2, 2.6, 0.16);
-    const h = new T.Path(); rr(h, 0, 0, 1.07, 2.47, 0.1); s.holes.push(h);
-    mesh(new T.ExtrudeGeometry(s, { depth: 0.24, bevelEnabled: false, curveSegments: 12 }), M.shell2, g, 0, 0, -0.12);
-    const b = new T.Shape(); rr(b, 0, 0, 1.16, 2.56, 0.14);
-    mesh(new T.ExtrudeGeometry(b, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 3, curveSegments: 12 }), M.shell2, g, 0, 0, -0.17);
-    // arka üst blok
-    mesh(new T.RoundedBoxGeometry(1.12, 0.62, 0.18, 4, 0.06), M.shell, g, 0, 0.95, -0.25);
+    const s = new T.Shape(); poly(s, OUT);
+    const h = new T.Path(); poly(h, WELL); s.holes.push(h);
+    mesh(new T.ExtrudeGeometry(s, { depth: 0.41, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.028, bevelOffset: -0.028, bevelSegments: 4, curveSegments: 10 }), M.alu, g, 0, 0, -0.1); // z −0.13 … 0.34
+    const b = new T.Shape(); poly(b, FACE);
+    mesh(new T.ExtrudeGeometry(b, { depth: 0.03, bevelEnabled: false, curveSegments: 8 }), M.metalDark, g, 0, 0, -0.125);
+    // arka üst blok (klips yuvası) ve vida plakaları
+    const bb = new T.Shape(); poly(bb, sym([[0.52, 1.28, 0.05], [0.63, 1.15, 0.05], [0.63, 0.87, 0.03]]));
+    mesh(new T.ExtrudeGeometry(bb, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.03, bevelOffset: -0.03, bevelSegments: 3, curveSegments: 8 }), M.shell, g, 0, 0, -0.385);
+    [-0.37, 0.37].forEach((px) => {
+      mesh(new T.RoundedBoxGeometry(0.17, 0.13, 0.02, 2, 0.008), M.alu, g, px, 1.05, -0.42);
+      mesh(new T.CylinderGeometry(0.04, 0.04, 0.02, 20), M.metalDark, g, px, 1.05, -0.432).rotation.x = Math.PI / 2;
+    });
     // üst kapak
-    mesh(new T.RoundedBoxGeometry(1.1, 0.08, 0.42, 3, 0.035), M.shell, g, 0, 1.3, -0.03);
-    // kanal ve ses düğmeleri
-    const knob = (x, r, h) => {
-      const k = new T.Group(); k.position.set(x, 1.34, -0.03); g.add(k);
-      mesh(new T.CylinderGeometry(r * 1.08, r * 1.12, 0.05, 32), M.metalDark, k, 0, 0.025, 0);
-      const body = mesh(new T.CylinderGeometry(r * 0.92, r, h, 20, 1), M.shell2, k, 0, 0.05 + h / 2, 0);
-      body.material = M.shell2.clone(); body.material.flatShading = true;
-      mesh(new T.CylinderGeometry(r * 0.7, r * 0.7, 0.012, 24), M.metal, k, 0, 0.05 + h + 0.004, 0);
+    mesh(new T.RoundedBoxGeometry(1.0, 0.05, 0.62, 3, 0.02), M.shell, g, 0, 1.285, -0.05);
+    // tırtıllı kanal ve ses düğmeleri
+    const knurl = (r, n, hh) => {
+      const ks = new T.Shape();
+      for (let i = 0; i < n * 2; i++) {
+        const a = (i / (n * 2)) * Math.PI * 2, q = i % 2 ? r : r * 0.93;
+        if (i) ks.lineTo(Math.cos(a) * q, Math.sin(a) * q); else ks.moveTo(Math.cos(a) * q, Math.sin(a) * q);
+      }
+      ks.closePath();
+      const kg = new T.ExtrudeGeometry(ks, { depth: hh, bevelEnabled: false }); kg.rotateX(-Math.PI / 2); return kg;
+    };
+    const knob = (x, r, hh, capH) => {
+      const k = new T.Group(); k.position.set(x, 1.31, -0.05); g.add(k);
+      mesh(new T.CylinderGeometry(r * 1.06, r * 1.1, 0.035, 40), M.metalDark, k, 0, 0.0175, 0);
+      mesh(knurl(r * 0.98, 24, hh), M.knob, k, 0, 0.035, 0);
+      mesh(new T.CylinderGeometry(r * 1.02, r * 0.97, capH, 40), M.knob, k, 0, 0.035 + hh + capH / 2, 0);
+      mesh(new T.CylinderGeometry(r * 0.9, r * 1.02, 0.014, 40), M.knob, k, 0, 0.035 + hh + capH + 0.007, 0);
+      mesh(new T.BoxGeometry(0.016, capH * 0.9, 0.012), M.white, k, 0, 0.035 + hh + capH / 2, r * 0.995);
+      mesh(new T.BoxGeometry(0.016, 0.006, r * 0.55), M.white, k, 0, 0.035 + hh + capH + 0.014, r * 0.62);
       return k;
     };
-    knob(0.1, 0.105, 0.2); knob(0.4, 0.09, 0.15);
-    mesh(new T.CylinderGeometry(0.045, 0.05, 0.07, 20), M.red, g, -0.13, 1.37, -0.03); // acil durum tuşu
-    // yan tuşlar (PTT)
-    mesh(new T.RoundedBoxGeometry(0.06, 0.62, 0.2, 3, 0.025), M.rubber, g, -0.615, 0.42, 0);
-    for (let i = 0; i < 7; i++) mesh(new T.BoxGeometry(0.012, 0.02, 0.16), M.key, g, -0.648, 0.2 + i * 0.075, 0);
-    mesh(new T.RoundedBoxGeometry(0.05, 0.16, 0.17, 3, 0.02), M.key, g, -0.612, -0.06, 0);
-    mesh(new T.RoundedBoxGeometry(0.05, 0.16, 0.17, 3, 0.02), M.key, g, -0.612, -0.27, 0);
-    mesh(new T.RoundedBoxGeometry(0.04, 0.5, 0.18, 3, 0.018), M.rubber, g, 0.612, 0.5, 0);
-    // anten
-    const a = new T.Group(); a.position.set(-0.36, 1.34, -0.03); g.add(a);
-    mesh(new T.CylinderGeometry(0.1, 0.11, 0.1, 32), M.metalDark, a, 0, 0.05, 0);
-    mesh(new T.CylinderGeometry(0.088, 0.096, 0.2, 32), M.rubber, a, 0, 0.2, 0);
-    mesh(new T.CylinderGeometry(0.062, 0.084, 1.1, 32), M.rubber, a, 0, 0.85, 0);
-    mesh(new T.SphereGeometry(0.062, 24, 12), M.rubber, a, 0, 1.4, 0);
-    for (let i = 0; i < 5; i++) mesh(new T.TorusGeometry(0.09, 0.006, 8, 32), M.key, a, 0, 0.13 + i * 0.035, 0).rotation.x = Math.PI / 2;
-    anchor('antenna', a, 0.07, 1.0, 0);
+    knob(-0.04, 0.13, 0.2, 0.09).rotation.y = 0.5; knob(0.295, 0.125, 0.12, 0.075).rotation.y = -0.4;
+    // acil durum tuşu
+    mesh(new T.CylinderGeometry(0.052, 0.058, 0.03, 24), M.orange, g, -0.215, 1.325, 0.13);
+    const dome = mesh(new T.SphereGeometry(0.052, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M.orange, g, -0.215, 1.34, 0.13); dome.scale.y = 0.4;
+    // sol yan: programlanabilir tuşlar + turuncu çerçeveli PTT
+    mesh(new T.RoundedBoxGeometry(0.04, 1.0, 0.3, 3, 0.018), M.shell2, g, -0.662, 0.59, 0.1);
+    mesh(new T.RoundedBoxGeometry(0.05, 0.56, 0.22, 3, 0.022), M.orange, g, -0.668, 0.57, 0.1);
+    mesh(new T.RoundedBoxGeometry(0.064, 0.51, 0.17, 3, 0.028), M.rubber, g, -0.672, 0.57, 0.1);
+    for (let i = 0; i < 10; i++) for (let j = 0; j < 3; j++) mesh(new T.BoxGeometry(0.01, 0.022, 0.022), M.key, g, -0.706, 0.37 + i * 0.0445, 0.06 + j * 0.04);
+    [0.975, 0.205].forEach((ky) => {
+      mesh(new T.RoundedBoxGeometry(0.058, 0.16, 0.2, 3, 0.024), M.key, g, -0.668, ky, 0.1);
+      mesh(new T.CylinderGeometry(0.014, 0.014, 0.004, 12), M.shell2, g, -0.698, ky, 0.1).rotation.z = Math.PI / 2;
+    });
+    // sağ yan: aksesuar soketi kapağı ve vidası
+    mesh(new T.RoundedBoxGeometry(0.05, 0.8, 0.27, 3, 0.022), M.rubber, g, 0.668, 0.72, 0.08);
+    mesh(new T.RoundedBoxGeometry(0.03, 0.5, 0.17, 3, 0.012), M.shell2, g, 0.686, 0.82, 0.08);
+    const scr = mesh(new T.CylinderGeometry(0.052, 0.052, 0.03, 20), M.knob, g, 0.7, 0.42, 0.08); scr.rotation.z = Math.PI / 2;
+    // anten: turuncu halka, konik taban, kalın gövde
+    const a = new T.Group(); a.position.set(-0.39, 1.31, -0.05); g.add(a);
+    mesh(new T.CylinderGeometry(0.128, 0.134, 0.035, 40), M.metalDark, a, 0, 0.0175, 0);
+    mesh(new T.CylinderGeometry(0.126, 0.126, 0.055, 40), M.orange, a, 0, 0.0625, 0);
+    mesh(new T.CylinderGeometry(0.1, 0.122, 0.3, 40), M.antenna, a, 0, 0.24, 0);
+    mesh(new T.CylinderGeometry(0.09, 0.1, 1.36, 40), M.antenna, a, 0, 1.07, 0);
+    const tip = mesh(new T.SphereGeometry(0.09, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), M.antenna, a, 0, 1.75, 0); tip.scale.y = 0.45;
+    anchor('antenna', a, 0.1, 1.2, 0);
     for (let i = 0; i < 3; i++) {
       const w = new T.Mesh(new T.RingGeometry(0.985, 1, 96), new T.MeshBasicMaterial({ color: 0xff5566, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide }));
-      w.position.set(0, 1.42, 0); a.add(w); waves.push(w);
+      w.position.set(0, 1.78, 0); a.add(w); waves.push(w);
     }
-    anchor('ptt', g, -0.65, 0.42, 0.05);
+    anchor('ptt', g, -0.71, 0.57, 0.1);
     anchor('chassis', g, 0.6, -0.9, 0);
   }
 
   /* ---------- batarya + kemer klipsi ---------- */
   {
     const g = part('battery', [0, 0, -1.7]);
-    mesh(new T.RoundedBoxGeometry(1.12, 1.86, 0.18, 4, 0.06), M.shell, g, 0, -0.33, -0.25);
-    for (let i = 0; i < 9; i++) mesh(new T.BoxGeometry(0.9, 0.016, 0.012), M.shell2, g, 0, -1.1 + i * 0.07, -0.343);
-    // hücreler (ön yüz, patlatılınca görünür)
-    for (let i = 0; i < 2; i++) mesh(new T.RoundedBoxGeometry(0.46, 1.5, 0.03, 2, 0.012), M.cell, g, -0.25 + i * 0.5, -0.36, -0.158);
-    for (let i = 0; i < 4; i++) mesh(new T.BoxGeometry(0.09, 0.07, 0.012), M.gold, g, -0.21 + i * 0.14, 0.5, -0.158);
-    const c = canvas(512, 256), x = c.getContext('2d');
-    x.fillStyle = '#17181b'; x.fillRect(0, 0, 512, 256);
-    x.fillStyle = '#9aa0a8'; x.font = `700 40px ${FONT}`; x.fillText('Li-Ion 7.4V', 28, 70);
-    x.font = `500 26px ${MONO}`; x.fillText('3200 mAh · IP68', 28, 122); x.fillText('NEVADA ELEKTRONİK', 28, 166);
-    x.fillStyle = '#e71d33'; x.fillRect(28, 196, 120, 10);
-    const lab = mesh(new T.PlaneGeometry(0.56, 0.28), new T.MeshStandardMaterial({ map: tex(c), roughness: 0.6 }), g, 0, -0.75, -0.3415);
-    lab.rotation.y = Math.PI;
-    mesh(new T.RoundedBoxGeometry(0.34, 1.25, 0.035, 3, 0.015), M.metalDark, g, 0, 0.35, -0.39);
-    mesh(new T.RoundedBoxGeometry(0.34, 0.2, 0.08, 3, 0.02), M.shell2, g, 0, 0.92, -0.37);
-    anchor('battery', g, 0.3, -1.0, -0.16);
+    const s = new T.Shape(); poly(s, sym([[0.62, 0.85, 0.03], [0.62, 0.08, 0.14], [0.555, -0.14, 0.14], [0.555, -1.275, 0.12]]));
+    mesh(new T.ExtrudeGeometry(s, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.03, bevelOffset: -0.03, bevelSegments: 3, curveSegments: 10 }), M.shell, g, 0, 0, -0.385); // z −0.42 … −0.13
+    // iç yüz (patlatılınca görünür): hücre kabartmaları, temas pedleri, etiket
+    for (let i = 0; i < 2; i++) mesh(new T.RoundedBoxGeometry(0.44, 1.28, 0.012, 2, 0.005), M.cell, g, -0.245 + i * 0.49, -0.5, -0.127);
+    for (let i = 0; i < 4; i++) mesh(new T.BoxGeometry(0.09, 0.07, 0.012), M.gold, g, -0.21 + i * 0.14, 0.64, -0.127);
+    mesh(new T.RoundedBoxGeometry(0.34, 0.07, 0.06, 2, 0.02), M.key, g, 0, 0.84, -0.22); // mandal
+    const c = canvas(640, 352), x = c.getContext('2d');
+    x.fillStyle = '#c4c7cc'; x.fillRect(0, 0, 640, 352);
+    x.fillStyle = '#15161a'; x.textBaseline = 'middle';
+    x.font = `800 52px ${FONT}`; x.fillText('Li-ion Batarya', 34, 66);
+    x.font = `600 34px ${MONO}`; x.fillText('7,5 V ⎓  2000 mAh', 34, 130);
+    x.font = `500 26px ${FONT}`; x.fillText('Kirisun DP680 serisi · IP67', 34, 186);
+    x.fillStyle = '#5a5e66'; x.font = `500 21px ${FONT}`;
+    x.fillText('Ateşe atmayın · Kısa devre yaptırmayın', 34, 250);
+    x.fillText('Yalnızca uygun şarj cihazıyla şarj edin', 34, 284);
+    x.fillStyle = '#e71d33'; x.fillRect(34, 316, 150, 9);
+    mesh(new T.PlaneGeometry(0.64, 0.352), new T.MeshStandardMaterial({ map: tex(c), roughness: 0.55 }), g, 0, -0.5, -0.1205);
+    // arka yüz: şarj kontakları
+    mesh(new T.RoundedBoxGeometry(0.72, 0.26, 0.02, 2, 0.008), M.shell2, g, 0, -1.0, -0.422);
+    [-0.26, -0.087, 0.087, 0.26].forEach((px) => { mesh(new T.CylinderGeometry(0.038, 0.038, 0.012, 24), M.gold, g, px, -1.03, -0.434).rotation.x = Math.PI / 2; });
+    // kemer klipsi
+    mesh(new T.RoundedBoxGeometry(0.5, 0.16, 0.07, 3, 0.02), M.shell2, g, 0, 1.12, -0.455);
+    const cs = new T.Shape(); poly(cs, sym([[0.24, 1.24, 0.07], [0.24, 0.3, 0.1], [0.17, -0.46, 0.07]]));
+    mesh(new T.ExtrudeGeometry(cs, { depth: 0.035, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelOffset: -0.012, bevelSegments: 2, curveSegments: 8 }), M.shell, g, 0, 0, -0.53);
+    mesh(new T.RoundedBoxGeometry(0.3, 0.1, 0.05, 3, 0.018), M.shell, g, 0, -0.42, -0.49);
+    anchor('battery', g, 0.3, -1.0, -0.13);
   }
 
   /* ---------- ANA KART (PCB) ---------- */
@@ -551,7 +642,7 @@ export function createScene(canvasEl, opts = {}) {
   Object.values(parts).forEach((p) => {
     const set = new Set();
     p.g.traverse((o) => { if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => set.add(m)); });
-    p.mats = [...set].map((m) => ({ m, o: m.opacity, t: m.transparent }));
+    p.mats = [...set].map((m) => ({ m, o: m.opacity, t: m.transparent, dw: m.depthWrite }));
   });
   const fadeGroups = ['bezel', 'keypad', 'lcd', 'speaker', 'chassis', 'battery'];
   const fadeMats = new Map();
@@ -575,8 +666,8 @@ export function createScene(canvasEl, opts = {}) {
     if (a >= 1.05) {
       const k = clamp((a - 1.05) / 0.7); // dar-geniş arası yumuşak geçiş
       return [
-        { at: [0.00, 0.05], pos: [lerp(1.2, 2.45, k), -0.92, 0], rot: [0.1, -0.52, 0.05], s: lerp(0.88, 1.1, k) },
-        { at: [0.24, 0.38], pos: [lerp(1.0, 2.0, k), -0.35, 0], rot: [0.2, -1.0, 0.02], s: lerp(0.7, 0.98, k) },
+        { at: [0.00, 0.05], pos: [lerp(1.2, 2.45, k), -1.12, 0], rot: [0.1, -0.52, 0.05], s: lerp(0.84, 1.04, k) },
+        { at: [0.24, 0.38], pos: [lerp(1.0, 2.0, k), -0.62, 0], rot: [0.2, -1.0, 0.02], s: lerp(0.68, 0.94, k) },
         { at: [0.50, 0.64], pos: [lerp(1.0, 2.1, k), -0.05, 0], rot: [-0.5, 0.12, -HALF_PI + 0.1], s: lerp(1.25, 1.85, k) },
         { at: [0.77, 0.93], pos: [lerp(0.9, 2.3, k), -1.2, 0], rot: [-1.08, 0, -HALF_PI - 0.2], s: lerp(1.7, 2.15, k) },
         { at: [1.0, 1.0], pos: [lerp(0.5, 1.0, k), -1.5, -1], rot: [-0.95, 0, -HALF_PI - 0.6], s: lerp(1.7, 2.3, k) },
@@ -584,7 +675,7 @@ export function createScene(canvasEl, opts = {}) {
     }
     const k = clamp((a - 0.42) / 0.6);
     return [
-      { at: [0.00, 0.05], pos: [0, lerp(-1.72, -1.2, k), 0], rot: [0.1, -0.5, 0.05], s: lerp(0.56, 0.78, k) },
+      { at: [0.00, 0.05], pos: [0, lerp(-1.76, -1.3, k), 0], rot: [0.1, -0.5, 0.05], s: lerp(0.52, 0.74, k) },
       { at: [0.24, 0.38], pos: [lerp(-0.22, 0, k), 0.45, 0], rot: [0.62, -0.78, 0.2], s: lerp(0.4, 0.6, k) },
       { at: [0.50, 0.64], pos: [0, 0.7, 0], rot: [-0.45, 0.1, 0.12], s: lerp(0.94, 1.3, k) },
       { at: [0.77, 0.93], pos: [0, 0.1, 0], rot: [-1.05, 0, 0.3], s: lerp(1.25, 1.8, k) },
@@ -644,7 +735,7 @@ export function createScene(canvasEl, opts = {}) {
       q.g.position.set(q.ex.x * k, q.ex.y * k, q.ex.z * k);
     }
     const op = 1 - ease(seg(p, 0.385, 0.45));
-    fadeMats.forEach((r) => { r.m.opacity = r.o * op; r.m.depthWrite = op > 0.5; });
+    fadeMats.forEach((r) => { r.m.opacity = r.o * op; r.m.depthWrite = r.dw && op > 0.5; });
     fadeGroups.forEach((n) => (parts[n].g.visible = op > 0.01));
     screenMat.emissiveIntensity = 1.25 * (0.9 + 0.1 * Math.sin(t * 3));
     // antenden yayılan sinyal halkaları (giriş sahnesi)
@@ -695,7 +786,7 @@ export function createScene(canvasEl, opts = {}) {
     scene.environmentIntensity = lerp(0.55, 0.2, cityT);
     key.intensity = lerp(2.6, 1.0, cityT);
     key2.intensity = lerp(1.0, 0.4, cityT);
-    rim.intensity = lerp(3.4, 2.4, pcbT);
+    rim.intensity = lerp(3.0, 2.4, pcbT);
     if (bloom) { bloom.strength = lerp(0.22, 0.55, Math.max(pcbT * 0.8, cityT)); }
     renderer.toneMappingExposure = lerp(1.05, 1.15, pcbT) * (1 - endT * 0.92);
   }
