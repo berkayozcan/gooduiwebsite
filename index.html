@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nevada Elektronik — Kesintisiz iletişimin doğru adresi</title>
+<meta name="description" content="Nevada Elektronik, 30+ yıllık tecrübesi ile entegre mühendislik gerektiren haberleşme, raylı sistem ve otomasyon alanlarında çözüm ortaklıkları sunar. Analog, DMR, TETRA, LTE, GSM-R ve daha fazlası.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Nevada Elektronik — Kesintisiz iletişimin doğru adresi">
+<meta property="og:description" content="30+ yıllık tecrübe, entegre mühendislik, güvenilir çözümler.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/vendor/three.bundle.min.js">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add("js")</script>
+<noscript><style>.story{height:auto}.story__sticky{position:relative;height:auto;overflow:visible;padding:16vh 0 4vh}.story__canvas,.pins,.story__cue,.story__dots{display:none}.chapter{position:relative;top:auto;left:auto;opacity:1;transform:none;margin:0 var(--pad) 14vh;width:min(720px,100% - 2*var(--pad));pointer-events:auto}.words .w{opacity:1}.projects{height:auto}.projects__sticky{position:relative;height:auto;padding:120px 0 80px}.projects__track{overflow-x:auto;width:auto;padding-bottom:20px}.center{height:auto}.center__sticky{position:relative;height:auto;min-height:100vh;padding:120px 0}.center__media{--ix:0%;--iy:0%;--r:0px;--o:1}.center__text{--o:1}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#rakamlar">İçeriğe geç</a>
+
+<!-- ============ ÜST MENÜ ============ -->
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="nav__logo" href="#top" aria-label="Nevada Elektronik — ana sayfa">
+      <img src="assets/img/nevada-logo.svg" width="111" height="36" alt="Nevada">
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Ana menü">
+      <a href="#sistemler">Sistemler</a>
+      <a href="#sektorler">Sektörler</a>
+      <a href="#projeler">Projeler</a>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#cozum-merkezi">Çözüm Merkezi</a>
+      <a href="#magaza">Mağaza</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="btn btn--sm btn--red nav__cta" href="#iletisim">Projenizi paylaşın</a>
+    <button class="nav__burger" id="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ KAYDIRMA HİKÂYESİ (3D) ============ -->
+<section class="story" id="story" aria-label="Telsizden ağa: Nevada'nın hikâyesi">
+  <div class="story__sticky">
+    <canvas class="story__canvas" id="stage" aria-hidden="true"></canvas>
+    <div class="story__fallback" aria-hidden="true"></div>
+    <div class="story__shade" aria-hidden="true"></div>
+
+    <!-- 3D üzerindeki etiketler -->
+    <div class="pins" id="pins" aria-hidden="true">
+      <div class="pin" data-anchor="antenna" data-range="0.25,0.37" data-side="r"><b>Anten</b><span>El, araç ve sabit istasyon</span></div>
+      <div class="pin pin--up" data-anchor="speaker" data-range="0.26,0.37"><b>AI gürültü engelleme</b><span>Daha net, pürüzsüz ses</span></div>
+      <div class="pin pin--down" data-anchor="bezel" data-range="0.27,0.37"><b>IP68 · MIL-STD-810</b><span>Ağır göreve dayanıklı gövde</span></div>
+      <div class="pin pin--down" data-anchor="pcb" data-range="0.28,0.37" style="--len:84px"><b>Ana kart</b><span>Tüm teknolojilerin kalbi</span></div>
+      <div class="pin" data-anchor="battery" data-range="0.29,0.37" data-side="r"><b>Li-Ion batarya</b><span>Uzun görev süresi</span></div>
+
+      <div class="pin pin--up pin--chip" data-anchor="chip-gsmr" data-range="0.52,0.63" style="--len:84px"><b>GSM-R</b><span>Demiryolu standardı</span></div>
+      <div class="pin pin--up pin--chip" data-anchor="chip-dmr" data-range="0.535,0.63" style="--len:150px"><b>DMR</b><span>En yaygın sayısal telsiz</span></div>
+      <div class="pin pin--down pin--chip" data-anchor="chip-lte" data-range="0.55,0.63" style="--len:96px"><b>LTE</b><span>Video ve yoğun veri</span></div>
+      <div class="pin pin--down pin--chip" data-anchor="chip-tetra" data-range="0.565,0.63" style="--len:140px"><b>TETRA</b><span>Görev-kritik, şifreli</span></div>
+
+      <div class="pin pin--tower" data-anchor="tower-0" data-range="0.79,0.92"><b>Telekomünikasyon</b></div>
+      <div class="pin pin--tower" data-anchor="tower-1" data-range="0.80,0.92"><b>Enerji</b></div>
+      <div class="pin pin--tower" data-anchor="tower-2" data-range="0.81,0.92"><b>Raylı Sistemler</b></div>
+      <div class="pin pin--tower" data-anchor="tower-3" data-range="0.82,0.92"><b>Kritik Ağ Altyapıları</b></div>
+      <div class="pin pin--tower" data-anchor="tower-4" data-range="0.83,0.92"><b>Madencilik</b></div>
+      <div class="pin pin--tower" data-anchor="tower-5" data-range="0.84,0.92"><b>Yenilenebilir Enerji</b></div>
+    </div>
+
+    <!-- Bölüm metinleri -->
+    <div class="chapter chapter--hero" data-in="-1,-0.5" data-out="0.045,0.1">
+      <p class="eyebrow">Nevada Elektronik Sistemler · 1993'ten beri</p>
+      <h1>Kesintisiz iletişimin <em>doğru adresi.</em></h1>
+      <p class="lead">30+ yıllık tecrübe, entegre mühendislik, güvenilir çözümler. Kritik operasyonlarda güvenilirlik, verimlilik ve emniyet için olmazsa olmaz entegre iletişim teknolojileri.</p>
+      <div class="chapter__cta">
+        <a class="btn btn--red" href="#iletisim">Projenizi paylaşın</a>
+        <a class="btn btn--ghost" href="#sistemler">Sistemleri keşfedin</a>
+      </div>
+    </div>
+
+    <div class="chapter" data-in="0.17,0.24" data-out="0.355,0.4">
+      <p class="eyebrow"><span>01</span> Cihaz</p>
+      <h2>Göreve hazır.<br>İçine kadar.</h2>
+      <p class="lead">Ağır görev şartlarında işinizi kolaylaştıran cihazlar ve işlev artırıcı aksesuarlar. IP68 ve MIL-STD-810 dayanım, yapay zekâ destekli ses, uzun batarya süresi.</p>
+    </div>
+
+    <div class="chapter" data-in="0.46,0.52" data-out="0.625,0.67">
+      <p class="eyebrow"><span>02</span> Teknoloji</p>
+      <h2>Tek kartta buluşan teknolojiler.</h2>
+      <p class="lead">Analogdan DMR'a, TETRA'dan LTE ve GSM-R'a: telsiz teknolojilerine entegre haberleşme çözümlerini tek bir mühendislik çatısı altında birleştiriyoruz.</p>
+      <ul class="chips" aria-label="Teknolojiler">
+        <li>Analog</li><li>DMR</li><li>TETRA</li><li>LTE</li><li>GSM-R</li><li>FRMCS</li><li>Simulcast</li><li>SCADA</li><li>ATEX</li><li>HF / SSB</li><li>Wi-Fi 6</li><li>IoT</li><li>SD-WAN</li>
+      </ul>
+    </div>
+
+    <div class="chapter" data-in="0.745,0.8" data-out="0.925,0.97">
+      <p class="eyebrow"><span>03</span> Saha</p>
+      <h2>Karttaki her hat, sahada bir bağlantı.</h2>
+      <p class="lead">Tek site çözümlerinin yetmediği yerde röleler, mikrodalga linkler ve fiber optik ile kapsama alanını coğrafi sınırların ötesine taşıyoruz.</p>
+    </div>
+
+    <div class="story__cue" id="cue" aria-hidden="true"><i></i>Kaydırın</div>
+    <ol class="story__dots" id="dots" aria-hidden="true">
+      <li data-at="0"><span>Giriş</span></li>
+      <li data-at="0.24"><span>Cihaz</span></li>
+      <li data-at="0.5"><span>Teknoloji</span></li>
+      <li data-at="0.77"><span>Saha</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ RAKAMLAR / HAKKIMIZDA ============ -->
+<section class="sec about" id="rakamlar">
+  <div class="wrap">
+    <p class="eyebrow rv">Hakkımızda</p>
+    <p class="words" id="words">1993 yılında, telekomünikasyon sektöründe faaliyet göstermek üzere %100 yerli sermaye ile kurulduk. Kamu ve özel sektörde; güvenlik, inşaat, enerji, altyapı ve ulaşım alanlarında sunduğumuz sayısız çözümle eşsiz bir referans listesine sahibiz. TETRA, DMR, LTE ve FRMCS teknolojilerinde multicast ve simulcast çözümleri sunuyor, yeni sayısal teknolojilerin ilk uygulamalarını gerçekleştirmenin gururunu yaşıyoruz.</p>
+
+    <div class="stats">
+      <div class="stat rv"><b><span data-count="1993" data-plain>1993</span></b><span>Kuruluş yılı</span></div>
+      <div class="stat rv"><b><span data-count="30">30</span>+</b><span>Yıllık tecrübe</span></div>
+      <div class="stat rv"><b>%<span data-count="100">100</span></b><span>Yerli sermaye</span></div>
+      <div class="stat rv"><b><span data-count="81">81</span> il</b><span>7 bölgede OKTH frekans hizmeti*</span></div>
+    </div>
+    <p class="fine rv">* OKTH frekans hizmetleri 81 il, 7 bölgede Nevada Telekomünikasyon Hizmetleri Ltd. Şti. tarafından verilmektedir.</p>
+
+    <div class="pillars">
+      <article class="pillar rv">
+        <span class="pillar__n">01</span>
+        <h3>Doğru araçlar</h3>
+        <p>Sınıf üstü markalarla iş ortaklıkları yapıyor, projelerimizde bu ürünleri kullanıyoruz. Sınıf üstü ürünlerle kalıcı, akılcı ve ekonomik çözümler.</p>
+      </article>
+      <article class="pillar rv">
+        <span class="pillar__n">02</span>
+        <h3>Doğru projelendirme</h3>
+        <p>Sonuç garantili çözümler için deneyimli kadrolarca hazırlanmış projeler ile kalıcı, akılcı ve ekonomik sonuçlar.</p>
+      </article>
+      <article class="pillar rv">
+        <span class="pillar__n">03</span>
+        <h3>Doğru uygulama</h3>
+        <p>Projelerin hayata geçirilmesinde uzman teknik kadrolarca yapılan uygulamalar ve rekabetçi fiyatlar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SİSTEMLER ============ -->
+<section class="sec systems" id="sistemler">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow rv">Telsiz sistemleri · 14 sistem</p>
+      <h2 class="rv">Her iş için<br>doğru telsiz sistemi.</h2>
+      <p class="lead rv">Birkaç kişilik ekipten binlerce kullanıcılı kamu ağına kadar her ölçek için farklı bir çözüm vardır. Nasıl çalıştıklarını ve hangi işe uygun olduklarını sade bir dille anlatıyoruz.</p>
+    </header>
+
+    <div class="sysgrid" id="sysgrid">
+      <a class="sys rv" href="https://www.telsizsistemleri.com/analog-telsiz-sistemleri/" target="_blank" rel="noopener"><h3>Analog</h3><p>Klasik FM telsiz: basit, sağlam ve uyumlu. Küçük ekipler için hâlâ geçerli bir çözüm.</p><dl><div><dt>Kapsama</dt><dd>Yerel, röleyle geniş</dd></div><div><dt>Kullanıcı</dt><dd>Az – orta</dd></div><div><dt>Lisans</dt><dd>Gerekli</dd></div></dl></a>
+      <a class="sys sys--hl rv" href="https://www.telsizsistemleri.com/dmr-dijital-telsiz/" target="_blank" rel="noopener"><h3>DMR Dijital</h3><p>Tek kanalda iki konuşma, net ses, GPS, mesaj ve şifreleme. Kurumsal telsizin yeni standardı.</p><dl><div><dt>Kapsama</dt><dd>Yerel, röleyle geniş</dd></div><div><dt>Kullanıcı</dt><dd>Orta – çok</dd></div><div><dt>Lisans</dt><dd>Gerekli</dd></div></dl></a>
+      <a class="sys rv" href="https://www.telsizsistemleri.com/role-telsiz-sistemleri/" target="_blank" rel="noopener"><h3>Röle (Repeater)</h3><p>Tepeye ya da binaya kurulan röle, el telsizlerinin menzilini kilometrelerce genişletir.</p><dl><div><dt>Kapsama</dt><dd>Kilometrelerce</dd></div><div><dt>Kullanıcı</dt><dd>Orta – çok</dd></div><div><dt>Lisans</dt><dd>Gerekli</dd></div></dl></a>
+      <a class="sys rv" href="https://www.telsizsistemleri.com/ip-multisite-telsiz/" target="_blank" rel="noopener"><h3>IP Multi-Site</h3><p>Farklı şehirlerdeki röleleri internet/VPN üzerinden tek ağda birleştirir.</p><dl><div><dt>Kapsama</dt><dd>Şehirler arası</dd></div><div><dt>Kullanıcı</dt><dd>Çok</dd></div><div><dt>Lisans</dt><dd>Gerekli</dd></div></dl></a>
+      <a class="sys rv" href="https://www.telsizsistemleri.com/dmr-tier-3-trunk/" target="_blank" rel="noopener"><h3>DMR Tier III Trunk</h3><p>Kanalları otomatik paylaştıran, yüzlerce kullanıcıyı düzenli yöneten trunk altyapısı.</p><dl><div><dt>Kapsama</dt><dd>Bölgesel – il geneli</dd></div><div><dt>Kullanıcı</dt><dd>Yüzlerce – binlerce</dd></div><div><dt>Lisans</dt><dd>Gerekli</dd></div></dl></a>
+      <a class="sys sys--hl rv" href="https://www.telsizsistemleri.com/tetra-telsiz-sistemleri/" target="_blank" rel="noopener"><h3>TETRA</h3><p>Görev-kritik haberleşme standardı: şifreli, yedekli, kamu güvenliği ve altyapı için.</p><dl><div><dt>Kapsama</dt><dd>Bölgesel – ülke</dd></div><div><dt>Kullanıcı</dt><dd>Binlerce</dd></div><div><dt>Lisans</dt><dd>Gerekli</dd></div></dl></a>
+      <a class="sys sys--hl rv" href="https://www.telsizsistemleri.com/poc-bas-konus-telsiz/" target="_blank" rel="noopener"><h3>POC Bas-Konuş</h3><p>SIM kartlı telsiz: 4G/5G ağı üzerinden röle kurmadan ülke çapında bas-konuş.</p><dl><div><dt>Kapsama</dt><dd>Ülke geneli</dd></div><div><dt>Kullanıcı</dt><dd>Sınırsız</dd></div><div><dt>Lisans</dt><dd>Gerekmez</dd></div></dl></a>
+      <a class="sys rv" href="https://www.telsizsistemleri.com/hibrit-telsiz-lte/" target="_blank" rel="noopener"><h3>Hibrit Telsiz + LTE</h3><p>Telsiz ağı ile hücresel ağı birleştirir; menzil dışına çıkan kullanıcı kopmaz.</p><dl><div><dt>Kapsama</dt><dd>Yerel + ülke geneli</dd></div><div><dt>Kullanıcı</dt><dd>Orta – çok</dd></div><div><dt>Lisans</dt><dd>Telsiz kısmı için</dd></div></dl></a>
+      <a class="sys rv" href="https://www.telsizsistemleri.com/lisanssiz-pmr446-telsiz/" target="_blank" rel="noopener"><h3>Lisanssız PMR446</h3><p>Lisans ve kurulum gerektirmeyen, kısa mesafe için pratik telsizler.</p><dl><div><dt>Kapsama</dt><dd>Kısa (yüzlerce metre)</dd></div><div><dt>Kullanıcı</dt><dd>Az</dd></div><div><dt>Lisans</dt><dd>Gerekmez</dd></div></dl></a>
+      <a class="sys rv" href="https://www.telsizsistemleri.com/tunel-metro-maden-haberlesmesi/" target="_blank" rel="noopener"><h3>Tünel, Metro ve Maden</h3><p>Yer altında telsiz kapsaması: DAS, ışıyan kablo (leaky feeder) ve sinyal yükselticiler.</p><dl><div><dt>Kapsama</dt><dd>Tünel / bina içi</dd></div><div><dt>Kullanıcı</dt><dd>Orta – çok</dd></div><div><dt>Lisans</dt><dd>Gerekli</dd></div></dl></a>
+      <a class="sys rv" href="https://www.telsizsistemleri.com/atex-telsiz-sistemleri/" target="_blank" rel="noopener"><h3>ATEX</h3><p>Patlayıcı ortamlar için Ex sertifikalı telsizler: rafineri, petrokimya, maden.</p><dl><div><dt>Kapsama</dt><dd>Yerel, röleyle geniş</dd></div><div><dt>Kullanıcı</dt><dd>Orta</dd></div><div><dt>Lisans</dt><dd>Gerekli</dd></div></dl></a>
+      <a class="sys rv" href="https://www.telsizsistemleri.com/dispecer-kayit-takip/" target="_blank" rel="noopener"><h3>Dispeçer, Kayıt ve Takip</h3><p>Komuta merkezinden konsol, ses kaydı ve GPS harita üzerinden ekip yönetimi.</p><dl><div><dt>Kapsama</dt><dd>Sisteme bağlı</dd></div><div><dt>Kullanıcı</dt><dd>Merkez + saha</dd></div><div><dt>Lisans</dt><dd>—</dd></div></dl></a>
+      <a class="sys rv" href="https://www.telsizsistemleri.com/deniz-vhf-telsiz/" target="_blank" rel="noopener"><h3>Deniz VHF</h3><p>Deniz bandında gemi, liman ve marina haberleşmesi; DSC ve GMDSS.</p><dl><div><dt>Kapsama</dt><dd>Deniz / kıyı</dd></div><div><dt>Kullanıcı</dt><dd>Gemi + kıyı</dd></div><div><dt>Lisans</dt><dd>Gemi ruhsatı</dd></div></dl></a>
+      <a class="sys rv" href="https://www.telsizsistemleri.com/hf-kisa-dalga-telsiz/" target="_blank" rel="noopener"><h3>HF Kısa Dalga</h3><p>Altyapıya ihtiyaç duymadan yüzlerce, binlerce km haberleşme: afet ve uzak saha.</p><dl><div><dt>Kapsama</dt><dd>Yüzlerce – binlerce km</dd></div><div><dt>Kullanıcı</dt><dd>Az – orta</dd></div><div><dt>Lisans</dt><dd>Gerekli</dd></div></dl></a>
+    </div>
+
+    <!-- Hangi sistem bana uygun? -->
+    <div class="quiz rv" id="quiz">
+      <div class="quiz__head">
+        <p class="eyebrow">30 saniyelik test</p>
+        <h3>Hangi sistem bana uygun?</h3>
+        <p>Dört soruyu yanıtlayın, ihtiyacınıza en yakın sistemi önerelim.</p>
+      </div>
+      <form class="quiz__form" id="quizForm">
+        <fieldset><legend>1. Kaç kişi telsiz kullanacak?</legend>
+          <label><input type="radio" name="kisi" value="az"><span>1–10</span></label>
+          <label><input type="radio" name="kisi" value="orta"><span>10–100</span></label>
+          <label><input type="radio" name="kisi" value="cok"><span>100+</span></label>
+        </fieldset>
+        <fieldset><legend>2. Haberleşme alanınız ne büyüklükte?</legend>
+          <label><input type="radio" name="alan" value="kucuk"><span>Tek bina / kısa mesafe</span></label>
+          <label><input type="radio" name="alan" value="tesis"><span>Tesis, şantiye, kampüs</span></label>
+          <label><input type="radio" name="alan" value="bolge"><span>İlçe / il geneli</span></label>
+          <label><input type="radio" name="alan" value="ulke"><span>Türkiye geneli</span></label>
+        </fieldset>
+        <fieldset><legend>3. Kaç ayrı lokasyonunuz var?</legend>
+          <label><input type="radio" name="lok" value="tek"><span>Tek lokasyon</span></label>
+          <label><input type="radio" name="lok" value="cok"><span>Birden fazla şehir / şube</span></label>
+        </fieldset>
+        <fieldset><legend>4. Haberleşme görev-kritik mi?</legend>
+          <label><input type="radio" name="kritik" value="hayir"><span>Hayır, günlük iş</span></label>
+          <label><input type="radio" name="kritik" value="onemli"><span>Önemli, kesinti olmamalı</span></label>
+          <label><input type="radio" name="kritik" value="evet"><span>Evet, güvenlik / acil durum</span></label>
+        </fieldset>
+      </form>
+      <div class="quiz__result" id="quizResult" aria-live="polite">
+        <p class="quiz__hint">Önerimiz burada görünecek.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEKTÖRLER ============ -->
+<section class="sec sectors" id="sektorler">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow rv">Sektörler</p>
+      <h2 class="rv">Kilit sektörleri uluslararası düzeyde destekliyoruz.</h2>
+      <p class="lead rv">Müşterilerimiz, nerede çalışırlarsa çalışsınlar, zorluk ne olursa olsun, en yüksek standartlarda performans gösteren sistemler için bize güveniyorlar.</p>
+    </header>
+    <div class="sectors__body">
+      <ul class="seclist" id="seclist">
+        <li class="is-on"><button type="button" data-sys="IP Multi-Site Telsiz|TETRA Telsiz|POC Bas-Konuş Telsiz">Enerji ve Santraller</button></li>
+        <li><button type="button" data-sys="TETRA Telsiz|Tünel, Metro ve Maden Haberleşmesi|Dispeçer, Kayıt ve Takip">Raylı Sistem ve Havalimanı</button></li>
+        <li><button type="button" data-sys="Tünel, Metro ve Maden Haberleşmesi|ATEX Telsiz|DMR Dijital Telsiz">Maden ve Tünel</button></li>
+        <li><button type="button" data-sys="ATEX Telsiz|DMR Dijital Telsiz|TETRA Telsiz">Petrokimya ve Rafineri</button></li>
+        <li><button type="button" data-sys="DMR Tier III Trunk|POC Bas-Konuş Telsiz|Deniz VHF Telsiz">Liman ve Lojistik</button></li>
+        <li><button type="button" data-sys="DMR Tier III Trunk|HF Kısa Dalga Telsiz|POC Bas-Konuş Telsiz">Belediye, İtfaiye ve AFAD</button></li>
+        <li><button type="button" data-sys="DMR Dijital Telsiz|Röle (Repeater)|POC Bas-Konuş Telsiz">Özel Güvenlik</button></li>
+        <li><button type="button" data-sys="DMR Dijital Telsiz|Röle (Repeater)|Lisanssız PMR446">Otel, AVM ve Hastane</button></li>
+        <li><button type="button" data-sys="DMR Dijital Telsiz|Röle (Repeater)|POC Bas-Konuş Telsiz">İnşaat ve Şantiye</button></li>
+        <li><button type="button" data-sys="Lisanssız PMR446|DMR Dijital Telsiz|POC Bas-Konuş Telsiz">Etkinlik ve Organizasyon</button></li>
+        <li><button type="button" data-sys="Röle (Repeater)|HF Kısa Dalga Telsiz|POC Bas-Konuş Telsiz">Tarım ve Ormancılık</button></li>
+      </ul>
+      <aside class="secpanel" aria-live="polite">
+        <p class="eyebrow">Önerilen sistemler</p>
+        <h3 id="secTitle">Enerji ve Santraller</h3>
+        <ol id="secSys"><li>IP Multi-Site Telsiz</li><li>TETRA Telsiz</li><li>POC Bas-Konuş Telsiz</li></ol>
+        <a class="link" href="#iletisim">Sektörünüz için bize danışın <span aria-hidden="true">→</span></a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJELER (yatay kaydırma) ============ -->
+<section class="projects" id="projeler" aria-label="Referans projeler">
+  <div class="projects__sticky">
+    <header class="projects__head wrap">
+      <div>
+        <p class="eyebrow">Nevada imzalı referans projeler</p>
+        <h2>Uluslararası tecrübemizle yanınızdayız.</h2>
+      </div>
+      <p class="projects__count"><b id="projNow">01</b> / <span id="projAll">12</span></p>
+    </header>
+    <div class="projects__track" id="projTrack">
+      <article class="proj proj--photo" style="--img:url(../img/tunel.webp)"><span class="proj__tag">Raylı sistem · TETRA</span><h3>Marmaray</h3><p>İstanbul Boğazı'nın altından geçen 76,6 km'lik kıtalararası banliyö hattında TETRA sayısal telsiz altyapısı.</p><ul><li>76,6 km</li><li>TETRA</li><li>Tünel kapsama</li></ul></article>
+      <article class="proj"><span class="proj__tag">Liman · Sayısal telsiz</span><h3>Galataport İstanbul</h3><p>Günlük 3 gemi, 15 bin yolcu kapasiteli limanda 1,2 km'lik sahil şeridini kapsayan sayısal telsiz sistemi ve kapalı alan haberleşme çözümü.</p><ul><li>1,2 km sahil</li><li>Kapalı alan kapsama</li></ul></article>
+      <article class="proj"><span class="proj__tag">Enerji · Trunk · ATEX</span><h3>TürkAkım</h3><p>TurkStream doğal gaz projesinin sayısal trunk telsiz altyapısı, ATEX DMR el telsizleri ve network kontrol yazılımları.</p><ul><li>Sayısal Trunk</li><li>ATEX DMR</li></ul></article>
+      <article class="proj"><span class="proj__tag">Raylı sistem · TETRA · DAS</span><h3>Antalya Antray Tramvay</h3><p>53 km ve 69 istasyondan oluşan güzergâh ve tünellerde TETRA haberleşme, DAS ve MPLS altyapısı kurulumu ve devreye alınması.</p><ul><li>53 km</li><li>69 istasyon</li><li>MPLS</li></ul></article>
+      <article class="proj"><span class="proj__tag">Belediye · DMR · Mikrodalga</span><h3>Konya Büyükşehir Belediyesi</h3><p>75, 25 ve 20 m haberleşme kuleleri, 950 km mikrodalga veri haberleşme ağı; el, araç ve sabit dijital telsizler, dispatcher yazılımları.</p><ul><li>950 km MW ağı</li><li>75 m kule</li></ul></article>
+      <article class="proj"><span class="proj__tag">Havalimanı · DMR</span><h3>Fraport TAV Antalya Havalimanı</h3><p>İç hatlar, dış hatlar ve servis alanları kapsama çözümü; RF ve network kablolama, altyapı cihazlarının montajı ve devreye alınması.</p><ul><li>Dijital altyapı</li><li>Dispatcher</li></ul></article>
+      <article class="proj"><span class="proj__tag">Havalimanı · Trunk</span><h3>Dalaman Havalimanı</h3><p>Terminallerde tüm birimleri kapsayan sayısal trunk telsiz sistemi, IP67 DMR el telsizleri, network kontrol ve dispatcher yazılımları.</p><ul><li>Sayısal Trunk</li><li>IP67</li></ul></article>
+      <article class="proj"><span class="proj__tag">Havalimanı · DMR</span><h3>KKTC Ercan Havalimanı</h3><p>Yer hizmetleri ve havalimanı idaresi için tüm birimleri kapsayan DMR sayısal telsiz altyapısı ve suya dayanıklı dijital el telsizleri.</p><ul><li>DMR</li><li>Dispatcher</li></ul></article>
+      <article class="proj"><span class="proj__tag">Belediye · DMR · ATEX</span><h3>Antalya Büyükşehir Belediyesi</h3><p>Tüm Antalya ilini kapsayan DMR sayısal telsiz altyapısı; IP68, IP67 ve ATEX dijital el telsizleri.</p><ul><li>İl geneli kapsama</li><li>IP68</li></ul></article>
+      <article class="proj"><span class="proj__tag">Sanayi · DMR · ATEX</span><h3>ERDEMİR</h3><p>75 m haberleşme kulesi, RF ve network kablolama; dijital ve ATEX el telsizleri, araç telsizleri, dispatcher yazılımları.</p><ul><li>75 m kule</li><li>ATEX</li></ul></article>
+      <article class="proj"><span class="proj__tag">Otomotiv · DMR</span><h3>TOFAŞ</h3><p>Fabrika alanı haberleşme kulesi montajı, RF ve network kablolama, telsiz altyapı cihazlarının montajı ve devreye alınması.</p><ul><li>Fabrika geneli</li><li>Dispatcher</li></ul></article>
+      <article class="proj"><span class="proj__tag">Güvenlik · DMR</span><h3>Euroserve Güvenlik</h3><p>Güvenlik hizmeti sağlanan 132 farklı lokasyonda telsiz altyapısı kurulumu ve dijital el telsizleri temini.</p><ul><li>132 lokasyon</li></ul></article>
+      <article class="proj"><span class="proj__tag">Sağlık · Sayısal telsiz</span><h3>Şehit Prof. Dr. İlhan Varank E.A. Hastanesi</h3><p>Pandemi döneminde çok kısa sürede inşa edilen hastanede sağlık personelinin işini kolaylaştıran sayısal telsiz haberleşme sistemi.</p><ul><li>Pandemi hastanesi</li></ul></article>
+    </div>
+    <div class="projects__bar" aria-hidden="true"><i id="projBar"></i></div>
+  </div>
+</section>
+
+<!-- ============ HİZMETLER ============ -->
+<section class="sec services" id="hizmetler">
+  <div class="wrap services__grid">
+    <header class="sec__head services__head">
+      <p class="eyebrow rv">Hizmetlerimiz</p>
+      <h2 class="rv">Keşiften bakıma, uçtan uca.</h2>
+      <p class="lead rv">Projeniz yurt içinde ya da yurt dışında, şehir merkezinde ya da kırsal bir anten sahasında olsun; günün her saatinde ihtiyaçlarınıza uygun çözümü sunacağımızdan emin olabilirsiniz.</p>
+      <ul class="tri rv"><li>Kalıcı</li><li>Akılcı</li><li>Ekonomik</li></ul>
+      <ul class="why rv">
+        <li>Profesyonel yaklaşım</li><li>Kaliteli analizler</li><li>Kısa tepki süresi</li><li>Ekonomik çözümler</li>
+      </ul>
+    </header>
+    <ol class="svc">
+      <li class="rv"><span>01</span><div><h3>Keşif</h3><p>Sistem kurulacak alanlarda mekanik ve elektromanyetik saha keşfi.</p></div></li>
+      <li class="rv"><span>02</span><div><h3>Projelendirme</h3><p>Telsiz haberleşme altyapılarının projelendirilmesi.</p></div></li>
+      <li class="rv"><span>03</span><div><h3>Mühendislik hizmetleri</h3><p>Mekanik ve elektronik konularında mühendislik hizmetleri.</p></div></li>
+      <li class="rv"><span>04</span><div><h3>Kapsama çalışması</h3><p>Yoğun, kırsal ve kapalı alanda ihtiyaçlarınıza yönelik kapsama alanı raporlamaları.</p></div></li>
+      <li class="rv"><span>05</span><div><h3>Fizibilite raporları</h3><p>Bütçeniz dâhilinde çözüm odaklı iş parametreleri.</p></div></li>
+      <li class="rv"><span>06</span><div><h3>Fiyatlandırma</h3><p>Her türlü bütçe için en uygun çözümlerin en ekonomik şekilde planlanması.</p></div></li>
+      <li class="rv"><span>07</span><div><h3>Kurulum</h3><p>Planlanmış çalışmaların 30 yıllık tecrübe ile sahada eksiksiz uyarlanması.</p></div></li>
+      <li class="rv"><span>08</span><div><h3>Yerinde bakım – onarım</h3><p>Zamanında ve eksiksiz planlanmış, yerinde sunulan hizmetler.</p></div></li>
+      <li class="rv"><span>09</span><div><h3>İmalat – tedarik</h3><p>Güçlü tedarik zinciri ve üretim kabiliyetimizle söz verdiğimiz zamanda daima yanınızdayız.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ ÇÖZÜM & DENEYİM MERKEZİ ============ -->
+<section class="center" id="cozum-merkezi">
+  <div class="center__sticky">
+    <div class="center__media" id="centerMedia">
+      <img src="assets/img/cozum-merkezi.webp" alt="Nevada Çözüm ve Deneyim Merkezi, Maltepe" loading="lazy" width="940" height="600">
+    </div>
+    <div class="center__text wrap">
+      <p class="eyebrow">Nevada Plaza · Maltepe</p>
+      <h2>Çözüm &amp; Deneyim Merkezi</h2>
+      <p class="lead">Tüm ürün ve çözümleri yerinde görebileceğiniz, deneyebileceğiniz, eğitim alabileceğiniz ve kendi projenizi uzmanlarla birlikte gerçekleyebileceğiniz bir merkez.</p>
+      <ul class="center__acts">
+        <li>Randevu alın</li><li>Çözümleri yerinde görün</li><li>Eğitimlere katılın</li><li>Kendi çözümünüzü oluşturun</li>
+      </ul>
+      <a class="btn btn--light" href="mailto:nevada@nevada.com.tr?subject=Nevada%20%C3%87%C3%B6z%C3%BCm%20Deneyim%20Merkezi%20Randevu">Randevu alın</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEVADA PORT (açık tema) ============ -->
+<section class="sec store" id="magaza">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow rv">Nevada Port · Online mağaza</p>
+      <h2 class="rv">Profesyonel telsiz haberleşme sistem ve aksesuarları.</h2>
+      <p class="lead rv">Teknolojik sistem, cihaz ve aksesuar platformu. Benzersiz servis ve dağıtım ağıyla; güvenilir, ekonomik ve stoktan teslim.</p>
+    </header>
+
+    <div class="bento">
+      <article class="tile tile--xl rv">
+        <div class="tile__txt"><p class="eyebrow">Smart bas-konuş</p><h3>İletişim hiç bu kadar kolay olmamıştı.</h3><p>Yeni nesil bas konuş telsiz cihazları ve sistemleri kapsama alanı sorunlarına son veriyor; uzun batarya süresi ve kolay kullanımı bas-konuşu farklı kılıyor.</p></div>
+        <img src="assets/img/urun-t3.webp" alt="T3 bas-konuş telsiz" loading="lazy" width="720" height="720">
+      </article>
+      <article class="tile rv">
+        <div class="tile__txt"><p class="eyebrow">NDMR S</p><h3>Ücretsiz haberleşme</h3><p>Genel kullanıma tahsis edilmiş kanallarda ücret ödemeden; kompakt, dayanıklı ve ekonomik sayısal haberleşme.</p></div>
+        <img src="assets/img/urun-ndmrs.webp" alt="NDMR S el telsizleri" loading="lazy" width="696" height="716">
+      </article>
+      <article class="tile tile--dark rv">
+        <div class="tile__txt"><p class="eyebrow">AI yapay zekâ</p><h3>Daha net, pürüzsüz ses</h3><p>Ses seviye ve gürültü engelleme algoritmalarıyla yapay zekânın avantajları cihazlarımızda.</p></div>
+        <img src="assets/img/urun-ai.webp" alt="Yapay zekâ destekli ses işleme" loading="lazy" width="696" height="716">
+      </article>
+      <article class="tile rv">
+        <div class="tile__txt"><p class="eyebrow">Akıllı terminaller</p><h3>Tüm cihazlarla bağlantı kurun</h3><p>IP68, MIL-STD810 akıllı terminallerle görev-kritik haberleşme ve geniş bant uygulamaları tek cihazda.</p></div>
+        <img src="assets/img/urun-smart.webp" alt="Akıllı bas-konuş terminalleri" loading="lazy" width="720" height="720">
+      </article>
+      <article class="tile rv">
+        <div class="tile__txt"><p class="eyebrow">Kameralı bas-konuş</p><h3>Şaşırtıcı bir telsiz özelliği</h3><p>Yüksek çözünürlüklü kamera, kayıt ve canlı 4G | 5G | LTE görüntü aktarımı.</p></div>
+        <img src="assets/img/urun-e5.webp" alt="Kameralı bas-konuş cihazı" loading="lazy" width="720" height="463">
+      </article>
+      <article class="tile rv">
+        <div class="tile__txt"><p class="eyebrow">ATEX</p><h3>Patlama güvenli telsiz</h3><p>Potansiyel patlayıcı ortamlarda güvenlik için ATEX sertifikalı ekipmanlar.</p></div>
+        <img src="assets/img/urun-atex.webp" alt="ATEX el telsizi" loading="lazy" width="500" height="500">
+      </article>
+      <article class="tile rv">
+        <div class="tile__txt"><p class="eyebrow">X-Ray</p><h3>Algılama ve uyarı sistemleri</h3><p>Tehlikeli ve yasaklanmış maddeleri tespit etmek için X-Ray ışını kullanan sistemler.</p></div>
+        <img src="assets/img/urun-xray.webp" alt="X-Ray çanta görüntüsü" loading="lazy" width="696" height="716">
+      </article>
+    </div>
+
+    <div class="cats">
+      <div class="cat rv"><h3>Telsiz</h3><p>El telsizi · Araç telsizi · Röle sistemleri · Bas-konuş (PTToC) · ATEX · Kulaklık ve mikrofon</p></div>
+      <div class="cat rv"><h3>Anten</h3><p>El, araç ve sabit istasyon antenleri · Feeder, leaky feeder, LSZH kablolar · RF dağıtım sistemleri</p></div>
+      <div class="cat rv"><h3>Enerji</h3><p>Batarya (Li-Ion, jel, LiFePO4) · Şarj cihazı · Güç kaynağı · İnvertör · Solar panel</p></div>
+      <div class="cat rv"><h3>Elektronik güvenlik</h3><p>Metal dedektörü · X-Ray dedektör · Kamera · Devriye tur kontrol · Işıklı jop</p></div>
+      <div class="cat rv"><h3>Network</h3><p>Router – switch · Endüstriyel modem LTE | 5G · MWL mikrodalga · Fiber optik · IP üniteler</p></div>
+    </div>
+
+    <div class="poc rv">
+      <div class="poc__txt">
+        <p class="eyebrow">Dijitelsiz</p>
+        <h3>En güçlü bas-konuş platformu.</h3>
+        <p>Operasyon ve haberleşme maliyetinizi düşürecek, size özel, güvenli, hızlı ve etkili haberleşme tüneli. Türkiye'de kurulu veri merkezlerindeki yüksek güvenlikli sistemler üzerinden sunulan profesyonel bas-konuş hizmeti.</p>
+        <a class="btn btn--dark" href="https://www.nevadaport.com/" target="_blank" rel="noopener">Online mağazaya gidin <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="poc__feats">
+        <li><b>Birebir haberleşme</b>Kullanıcıyı seçin, tek tuşla görüşün.</li>
+        <li><b>Grup haberleşmesi</b>İstenilen grupla tek tuşla görüşme.</li>
+        <li><b>Komuta kontrol merkezi</b>Sistem kontrolü ve çağrı yönetimi.</li>
+        <li><b>Mesajlaşma</b>Grup ya da kullanıcıya anlık mesaj.</li>
+        <li><b>Durum görüntüleme</b>Kullanıcı işlem kayıtları.</li>
+        <li><b>Kablosuz ağ erişimi</b>Kurumsal Wi-Fi ile kesintisiz iletişim.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERTİFİKALAR + REFERANSLAR ============ -->
+<section class="sec trust" id="referanslar">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow rv">Güven</p>
+      <h2 class="rv">Belgeli kalite,<br>seçkin referanslar.</h2>
+    </header>
+    <ul class="certs">
+      <li class="rv"><b>ISO 9001:2015</b><span>Kalite Yönetim Sistemi</span></li>
+      <li class="rv"><b>ISO 27001</b><span>Bilgi Güvenliği Yönetim Sistemi</span></li>
+      <li class="rv"><b>ISO 14001:2015</b><span>Çevre Yönetim Sistemi</span></li>
+      <li class="rv"><b>TSE</b><span>Hizmet Yeterlilik · TS13100 · TS12749 · TS13429 · TS12540</span></li>
+      <li class="rv"><b>BTK</b><span>OKTH Frekans Hizmeti Lisansları</span></li>
+    </ul>
+  </div>
+  <div class="marquee" aria-label="Referanslarımız">
+    <div class="marquee__row">
+      <span>TürkAkım</span><span>TCDD Taşımacılık</span><span>TAV Airports</span><span>Fraport TAV Antalya</span><span>YDA Dalaman Airport</span><span>TOFAŞ</span><span>ERDEMİR</span><span>Tosyalı Holding</span><span>Rönesans Holding</span><span>IC İçtaş Enerji</span><span>Aksa</span><span>Securitas</span>
+      <span aria-hidden="true">TürkAkım</span><span aria-hidden="true">TCDD Taşımacılık</span><span aria-hidden="true">TAV Airports</span><span aria-hidden="true">Fraport TAV Antalya</span><span aria-hidden="true">YDA Dalaman Airport</span><span aria-hidden="true">TOFAŞ</span><span aria-hidden="true">ERDEMİR</span><span aria-hidden="true">Tosyalı Holding</span><span aria-hidden="true">Rönesans Holding</span><span aria-hidden="true">IC İçtaş Enerji</span><span aria-hidden="true">Aksa</span><span aria-hidden="true">Securitas</span>
+    </div>
+    <div class="marquee__row marquee__row--rev">
+      <span>Emniyet Genel Müdürlüğü</span><span>Türk Kızılay</span><span>Konya Büyükşehir Belediyesi</span><span>Antalya Büyükşehir Belediyesi</span><span>Samsun Büyükşehir Belediyesi</span><span>Ataşehir Belediyesi</span><span>Şişli Belediyesi</span><span>Ümraniye Belediyesi</span><span>Euroserve</span><span>Nuh Çimento</span><span>Ağaoğlu</span><span>Gülermak</span><span>Limak</span><span>Makyol</span><span>Nurol</span>
+      <span aria-hidden="true">Emniyet Genel Müdürlüğü</span><span aria-hidden="true">Türk Kızılay</span><span aria-hidden="true">Konya Büyükşehir Belediyesi</span><span aria-hidden="true">Antalya Büyükşehir Belediyesi</span><span aria-hidden="true">Samsun Büyükşehir Belediyesi</span><span aria-hidden="true">Ataşehir Belediyesi</span><span aria-hidden="true">Şişli Belediyesi</span><span aria-hidden="true">Ümraniye Belediyesi</span><span aria-hidden="true">Euroserve</span><span aria-hidden="true">Nuh Çimento</span><span aria-hidden="true">Ağaoğlu</span><span aria-hidden="true">Gülermak</span><span aria-hidden="true">Limak</span><span aria-hidden="true">Makyol</span><span aria-hidden="true">Nurol</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ İLETİŞİM ============ -->
+<section class="sec contact" id="iletisim">
+  <div class="wrap">
+    <header class="sec__head contact__head">
+      <p class="eyebrow rv">İletişim</p>
+      <h2 class="rv">İşinizi kolaylaştıracak çözümler için <em>buradayız.</em></h2>
+      <p class="lead rv">Her türlü haberleşme altyapısı ihtiyacınızda, aktif bayi yapılanmamızla tüm Türkiye'de yanınızdayız. Yaratıcı fikirler, kalıcı ve ekonomik çözümler sunuyoruz.</p>
+      <div class="contact__cta rv">
+        <a class="btn btn--red btn--lg" href="mailto:nevada@nevada.com.tr?cc=operasyon@nevada.com.tr&amp;subject=Projemi%20payla%C5%9Fmak%20istiyorum">Projenizi paylaşın</a>
+        <a class="btn btn--ghost btn--lg" href="tel:+902164277070">+90 216 427 70 70</a>
+      </div>
+    </header>
+
+    <div class="offices">
+      <address class="office rv">
+        <h3>Tuzla Genel Merkez</h3>
+        <p>Satış sonrası servis · İnsan kaynakları · Mali işler</p>
+        <p>Rauf Orbay Cad. Manastır Yolu Arefe Sk. No.14 Postane, Tuzla 34940 İstanbul</p>
+        <a href="tel:+902164277070">+90 (216) 427 70 70</a>
+        <a href="mailto:nevada@nevada.com.tr">nevada@nevada.com.tr</a>
+      </address>
+      <address class="office rv">
+        <h3>Nevada Plaza Maltepe</h3>
+        <p>Çözüm &amp; Deneyim Merkezi · Operasyon · Proje &amp; mühendislik</p>
+        <p>E5 Hanımeli Cad. No. 11 Zümrütevler, Maltepe 34852 İstanbul</p>
+        <a href="tel:+902163993030">+90 (216) 399 30 30</a>
+        <a href="mailto:operasyon@nevada.com.tr">operasyon@nevada.com.tr</a>
+      </address>
+      <address class="office rv">
+        <h3>Ankara Bölge Müdürlüğü</h3>
+        <p>İç Anadolu satış ve proje desteği</p>
+        <p>İvedik O.S.B. 1468. Cad. KA-CL İş Merkezi No: 165/33, Yenimahalle 06378 Ankara</p>
+        <a href="tel:+903122196737">+90 (312) 219 67 37</a>
+        <a href="mailto:ankara@nevada.com.tr">ankara@nevada.com.tr</a>
+      </address>
+    </div>
+
+    <ul class="depts rv">
+      <li><span>Ürün satış</span><a href="mailto:operasyon@nevada.com.tr">operasyon@nevada.com.tr</a></li>
+      <li><span>Teknik servis</span><a href="mailto:teknik.servis@nevada.com.tr">teknik.servis@nevada.com.tr</a></li>
+      <li><span>Proje &amp; mühendislik</span><a href="mailto:proje@nevada.com.tr">proje@nevada.com.tr</a></li>
+      <li><span>İnsan kaynakları</span><a href="mailto:ik@nevada.com.tr">ik@nevada.com.tr</a></li>
+      <li><span>Satınalma</span><a href="mailto:satinalma@nevada.com.tr">satinalma@nevada.com.tr</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <img src="assets/img/nevada-logo.svg" width="148" height="48" alt="Nevada" loading="lazy">
+      <p>Nevada Elektronik Sistemler Sanayi ve Ticaret Ltd. Şti.<br>Kesintisiz iletişimin doğru adresi.</p>
+    </div>
+    <nav aria-label="Nevada siteleri">
+      <h4>Nevada ağı</h4>
+      <a href="https://www.nevada.com.tr/" target="_blank" rel="noopener">nevada.com.tr</a>
+      <a href="https://www.nevadaport.com/" target="_blank" rel="noopener">nevadaport.com — Online mağaza</a>
+      <a href="https://www.telsizsistemleri.com/" target="_blank" rel="noopener">telsizsistemleri.com — Telsiz rehberi</a>
+    </nav>
+    <nav aria-label="Kurumsal">
+      <h4>Kurumsal</h4>
+      <a href="https://www.nevada.com.tr/nevada-kalite-politikasi/" target="_blank" rel="noopener">Kalite Politikası</a>
+      <a href="https://www.nevada.com.tr/nevada-cevre-politikasi/" target="_blank" rel="noopener">Çevre Politikası</a>
+      <a href="https://www.nevada.com.tr/nevada-kvk-politikasi/" target="_blank" rel="noopener">KVK Politikası</a>
+      <a href="https://www.nevada.com.tr/nevadada-kariyer/" target="_blank" rel="noopener">Kariyer</a>
+    </nav>
+    <nav aria-label="Sosyal medya">
+      <h4>Takip edin</h4>
+      <a href="https://www.linkedin.com/company/nevada-elektronik" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/nevadaelektronik/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/c/NevadaElektronikSistemlerLtdSti" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/nevadatelsiz" target="_blank" rel="noopener">X</a>
+    </nav>
+  </div>
+  <div class="wrap foot__legal">
+    <span>© 1993 – <span id="year">2026</span> Nevada Elektronik Sistemler Ltd. Şti. Tüm hakları saklıdır.</span>
+    <a href="#top">Başa dön ↑</a>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
