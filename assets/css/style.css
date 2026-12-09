@@ -255,7 +255,7 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .proj ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .proj li{font:500 11.5px/1 var(--mono);padding:7px 10px;border-radius:999px;border:1px solid var(--line-2);color:#e5e5ea}
 .proj--photo{width:clamp(320px,44vw,640px);border:0}
-.proj--photo::before{content:"";position:absolute;inset:0;background:var(--img) center/cover;z-index:0}
+.proj--photo::before{content:"";position:absolute;inset:0;background:url(../img/tunel.webp) center/cover;z-index:0}
 .proj--photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.86) 78%)}
 .proj--photo>*{position:relative;z-index:1}
 .proj--photo p{color:#d7d7dc;max-width:30em}
